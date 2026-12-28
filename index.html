@@ -6,19 +6,17 @@
 <title>After Leaving · 给朋友的歌单</title>
 <style>
   :root{
-    --bg:#faf6f0;
-    --bg-2:#f5eee4;
-    --card:#fffdfa;
-    --card-2:#fdf8f2;
-    --line:#ecd9c9;
-    --line-soft:#f3e6d8;
-    --text:#3a2e28;
-    --muted:#8a6e60;
-    --muted-2:#a89280;
-    --accent:#b23a32;
-    --accent-2:#d06a58;
-    --live:#a83c2e;
-    --single:#c47a5e;
+    --bg:#fbf7ef;
+    --bg-2:#f5eee2;
+    --card:#fffdf8;
+    --card-2:#faf6ee;
+    --line:#eadbc9;
+    --line-soft:#f2e7d9;
+    --text:#3a2e2b;
+    --muted:#806e65;
+    --muted-2:#a08f83;
+    --accent:#7b2d3a;
+    --accent-2:#a64d5c;
   }
 
   *{ box-sizing:border-box; }
@@ -26,8 +24,8 @@
   body{
     margin:0;
     background:
-      radial-gradient(900px 500px at 15% -10%, rgba(208,106,88,.16), transparent 60%),
-      radial-gradient(700px 400px at 100% 0%, rgba(178,58,50,.08), transparent 55%),
+      radial-gradient(900px 500px at 15% -10%, rgba(166,77,92,.14), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(123,45,58,.08), transparent 55%),
       var(--bg);
     color:var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
@@ -61,7 +59,7 @@
     line-height:1.02;
     letter-spacing:-.03em;
     font-weight:800;
-    color:#3a2622;
+    color:#3b2328;
   }
 
   .sub{
@@ -88,7 +86,7 @@
     padding:6px 10px;
     border:1px solid var(--line);
     border-radius:999px;
-    background:rgba(255,253,250,.6);
+    background:rgba(255,253,248,.7);
     color:var(--muted);
     font-size:12px;
   }
@@ -111,12 +109,12 @@
   }
 
   .disk{
-    background:linear-gradient(180deg, rgba(255,253,250,.7), transparent), var(--card);
+    background:linear-gradient(180deg, rgba(255,253,248,.7), transparent), var(--card);
     border:1px solid var(--line);
     border-radius:18px;
     margin:18px 0;
     overflow:hidden;
-    box-shadow:0 14px 38px rgba(140,60,48,.08);
+    box-shadow:0 14px 38px rgba(123,45,58,.08);
   }
 
   .disk-head{
@@ -133,7 +131,7 @@
     margin:0;
     font-size:18px;
     letter-spacing:-.01em;
-    color:#3a2a24;
+    color:#3b262b;
   }
 
   .disk-head .meta{
@@ -149,7 +147,7 @@
 
   table{
     width:100%;
-    min-width:920px;
+    min-width:760px;
     border-collapse:collapse;
   }
 
@@ -162,7 +160,7 @@
     letter-spacing:.08em;
     text-transform:uppercase;
     border-bottom:1px solid var(--line);
-    background:rgba(245,238,228,.6);
+    background:rgba(245,238,226,.65);
   }
 
   td{
@@ -174,7 +172,7 @@
   tr:last-child td{ border-bottom:none; }
 
   tbody tr:hover td{
-    background:rgba(208,106,88,.07);
+    background:rgba(166,77,92,.06);
   }
 
   .num{
@@ -203,31 +201,7 @@
   .album{
     color:var(--muted-2);
     font-size:12.5px;
-    max-width:260px;
-  }
-
-  .badge{
-    display:inline-flex;
-    align-items:center;
-    padding:3px 8px;
-    border-radius:999px;
-    border:1px solid var(--line);
-    color:var(--muted);
-    background:rgba(255,253,250,.7);
-    font-size:11.5px;
-    white-space:nowrap;
-  }
-
-  .badge.live{
-    color:#9a3327;
-    border-color:rgba(168,60,46,.35);
-    background:rgba(168,60,46,.08);
-  }
-
-  .badge.single{
-    color:#a8624a;
-    border-color:rgba(196,122,94,.35);
-    background:rgba(196,122,94,.1);
+    max-width:280px;
   }
 
   .links{
@@ -253,8 +227,8 @@
 
   .links a:hover{
     color:var(--accent);
-    border-color:rgba(178,58,50,.55);
-    background:rgba(208,106,88,.1);
+    border-color:rgba(123,45,58,.55);
+    background:rgba(166,77,92,.1);
   }
 
   footer{
@@ -308,33 +282,33 @@
 <script>
 const tracks = [
   { disk:1, no:1, title:"冇脚雀仔", artist:"at17", duration:"3:40",
-    album:"Over the Rainbow, Vol. 1 - EP", version:"原版", bvid:"BV18b421v7AZ" },
+    album:"Over the Rainbow, Vol. 1 - EP", bvid:"BV18b421v7AZ" },
   { disk:1, no:2, title:"到此一游", artist:"陈奕迅", duration:"3:56",
-    album:"Nothing Really Matters", version:"原版", bvid:"BV1ei4y1N7m1" },
+    album:"Nothing Really Matters", bvid:"BV1ei4y1N7m1" },
   { disk:1, no:3, title:"Life goes on", artist:"陈奕迅", duration:"3:41",
-    album:"H3M", version:"原版", bvid:"BV1Xap4eLEDp" },
+    album:"H3M", bvid:"BV1Xap4eLEDp" },
   { disk:1, no:4, title:"樱花树下", artist:"张敬轩", duration:"4:10",
-    album:"P.S. I Love You", version:"现场录音", bvid:"BV1PX4y1R76B" },
+    album:"P.S. I Love You", bvid:"BV1PX4y1R76B" },
   { disk:1, no:5, title:"春夏秋冬 A Balloon's Journey", artist:"张国荣", duration:"4:11",
-    album:"春夏秋冬 A Balloon's Journey - Single", version:"单曲版", bvid:"BV1ji4y1u7J4" },
+    album:"春夏秋冬 A Balloon's Journey - Single", bvid:"BV1ji4y1u7J4" },
   { disk:1, no:6, title:"那一夜有没有说（Live）", artist:"陈奕迅", duration:"3:20",
-    album:"Eason Chan Duo Concert 2010", version:"Live", bvid:"BV1Np4y1a7NQ" },
+    album:"Eason Chan Duo Concert 2010", bvid:"BV1Np4y1a7NQ" },
   { disk:1, no:7, title:"秋叶缘", artist:"林家谦", duration:"3:04",
-    album:"秋叶缘 - Single", version:"单曲版", bvid:"BV1qB44zxE7o" },
+    album:"秋叶缘 - Single", bvid:"BV1qB44zxE7o" },
 
   { disk:2, no:1, title:"成长的错", artist:"古巨基&告五人", duration:"4:59",
-    album:"成长的错 - Single", version:"单曲版", bvid:"BV13iBNYME4f" },
+    album:"成长的错 - Single", bvid:"BV13iBNYME4f" },
   { disk:2, no:2, title:"东京人寿", artist:"容祖儿", duration:"4:17",
-    album:"东京人寿 - Single", version:"单曲版", bvid:"BV1qf4y1v7js" },
+    album:"东京人寿 - Single", bvid:"BV1qf4y1v7js" },
   { disk:2, no:3, title:"神奇的糊涂魔药", artist:"林家谦", duration:"3:23",
-    album:"神奇的糊涂魔药 - Single", version:"单曲版", bvid:"BV12DyaBCEAY" },
+    album:"神奇的糊涂魔药 - Single", bvid:"BV12DyaBCEAY" },
   { disk:2, no:4, title:"致明日的舞", artist:"陈奕迅", duration:"3:30",
-    album:"致明日的舞 - Single", version:"单曲版", bvid:"BV1Gw411B7ra" },
+    album:"致明日的舞 - Single", bvid:"BV1Gw411B7ra" },
   { disk:2, no:5, title:"下周同样时间（再见）[Live at EasON AIR]", artist:"陈奕迅", duration:"4:38",
-    album:"EasON AIR - EP", version:"Live", bvid:"BV1wd4y1N7hz" },
+    album:"EasON AIR - EP", bvid:"BV1wd4y1N7hz" },
 
   { disk:3, no:1, title:"火鸟（红馆现场录音版）[Live]", artist:"陈辉阳&女声合唱", duration:"3:40",
-    album:"火鸟（红馆现场录音版）[Live] - Single", version:"现场录音", bvid:"BV1EG4y1r72Z" }
+    album:"火鸟（红馆现场录音版）[Live] - Single", bvid:"BV1EG4y1r72Z" }
 ];
 
 const disks = [
@@ -391,9 +365,6 @@ function render(){
 
     const body = rows.map(t => {
       const query = [t.title, t.artist].join(" ");
-      const isLive = /Live|现场|录音/.test(t.version);
-      const isSingle = /单曲/.test(t.version);
-      const badgeClass = isLive ? "badge live" : (isSingle ? "badge single" : "badge");
 
       return `
         <tr>
@@ -404,7 +375,6 @@ function render(){
           </td>
           <td class="duration">${esc(t.duration)}</td>
           <td class="album">${esc(t.album)}</td>
-          <td><span class="${badgeClass}">${esc(t.version)}</span></td>
           <td>
             <div class="links">
               <a href="${searchUrl("netease", query)}" target="_blank" rel="noopener">网易云</a>
@@ -431,7 +401,6 @@ function render(){
                 <th>歌名 / 歌手</th>
                 <th>时长</th>
                 <th>原专辑</th>
-                <th>版本</th>
                 <th>搜索入口</th>
               </tr>
             </thead>
