@@ -2,47 +2,140 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>After Leaving · 给朋友的歌单</title>
 <style>
   :root{
-    --bg:#fbf7ef;
-    --bg-2:#f5eee2;
-    --card:#fffdf8;
-    --card-2:#faf6ee;
-    --line:#eadbc9;
-    --line-soft:#f2e7d9;
-    --text:#3a2e2b;
-    --muted:#806e65;
-    --muted-2:#a08f83;
     --accent:#7b2d3a;
     --accent-2:#a64d5c;
+
+    /* 加深字色，提高小字对比度 */
+    --text:#1f1416;
+    --muted:#463531;
+    --muted-2:#5d4b45;
+
+    /* 文字块底色调厚：保证可读性，仍保留液态玻璃感 */
+    --glass-bg: rgba(255, 250, 243, .66);
+    --glass-bg-strong: rgba(255, 250, 243, .78);
+    --glass-bg-soft: rgba(255, 250, 243, .48);
+    --glass-line: rgba(255, 255, 255, .72);
+    --glass-line-soft: rgba(255, 255, 255, .42);
+    --glass-shadow: 0 18px 46px rgba(24, 10, 14, .24);
+    --glass-inner:
+      inset 0 1px 1px rgba(255,255,255,.94),
+      inset 0 -1px 1px rgba(255,255,255,.30),
+      inset 0 0 24px rgba(255,255,255,.22);
   }
 
   *{ box-sizing:border-box; }
 
+  html{
+    background:#241a1d;
+  }
+
   body{
     margin:0;
-    background:
-      radial-gradient(900px 500px at 15% -10%, rgba(166,77,92,.14), transparent 60%),
-      radial-gradient(700px 400px at 100% 0%, rgba(123,45,58,.08), transparent 55%),
-      var(--bg);
+    min-height:100vh;
+    min-height:100dvh;
+    background:transparent;
     color:var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
       "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* 全屏固定背景照片：cover + center，各种屏幕都铺满并居中 */
+  .bg-photo{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    height:100dvh;
+    object-fit:cover;
+    object-position:center center;
+    z-index:0;
+    pointer-events:none;
+    user-select:none;
+  }
+
+  .bg-tint{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(1000px 560px at 50% 0%, rgba(255,248,236,.10), transparent 60%),
+      linear-gradient(180deg, rgba(28,14,18,.04) 0%, rgba(28,14,18,.14) 100%);
   }
 
   .wrap{
+    position:relative;
+    z-index:1;
     max-width:1180px;
     margin:0 auto;
     padding:34px 18px 60px;
   }
 
+  /* 液态玻璃容器 */
+  .glass{
+    position:relative;
+    isolation:isolate;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.30) 0%, rgba(255,249,240,.10) 48%, rgba(255,255,255,.16) 100%),
+      var(--glass-bg);
+    border:1px solid var(--glass-line);
+    box-shadow:var(--glass-inner), var(--glass-shadow);
+    -webkit-backdrop-filter:blur(20px) saturate(165%) contrast(1.04);
+    backdrop-filter:blur(20px) saturate(165%) contrast(1.04);
+  }
+
+  .glass::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:
+      radial-gradient(120% 72% at 12% 0%, rgba(255,255,255,.54), transparent 56%),
+      radial-gradient(80% 60% at 100% 100%, rgba(166,77,92,.12), transparent 62%);
+    z-index:-1;
+  }
+
   .hero{
-    padding:10px 4px 26px;
-    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:32px;
+    padding:24px 26px;
+    border-radius:26px;
     margin-bottom:24px;
+  }
+
+  .hero-copy{
+    flex:1;
+    min-width:0;
+  }
+
+  .hero-cover{
+    width:232px;
+    aspect-ratio:1 / 1;
+    flex-shrink:0;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.74);
+    background:rgba(255,250,243,.40);
+    box-shadow:
+      inset 0 1px 1px rgba(255,255,255,.88),
+      0 14px 34px rgba(24,10,14,.24);
+  }
+
+  .hero-cover img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
   }
 
   .eyebrow{
@@ -50,7 +143,7 @@
     font-size:12px;
     letter-spacing:.18em;
     text-transform:uppercase;
-    font-weight:700;
+    font-weight:800;
   }
 
   h1{
@@ -59,18 +152,20 @@
     line-height:1.02;
     letter-spacing:-.03em;
     font-weight:800;
-    color:#3b2328;
+    color:#241416;
+    text-shadow:0 1px 0 rgba(255,255,255,.45);
   }
 
   .sub{
     margin:0;
     color:var(--muted);
     font-size:15px;
+    font-weight:500;
   }
 
   .sub strong{
     color:var(--text);
-    font-weight:700;
+    font-weight:800;
   }
 
   .pills{
@@ -83,23 +178,36 @@
   .pills span{
     display:inline-flex;
     align-items:center;
-    padding:6px 10px;
-    border:1px solid var(--line);
+    padding:6px 12px;
     border-radius:999px;
-    background:rgba(255,253,248,.7);
+    border:1px solid var(--glass-line);
+    background:linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,249,240,.26));
     color:var(--muted);
     font-size:12px;
+    font-weight:600;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.84),
+      0 4px 12px rgba(24,12,16,.09);
+    -webkit-backdrop-filter:blur(12px) saturate(150%);
+    backdrop-filter:blur(12px) saturate(150%);
   }
 
   .note{
     margin:16px 0 0;
-    color:var(--muted-2);
+    padding:10px 14px;
+    border-radius:14px;
+    border:1px solid var(--glass-line-soft);
+    background:rgba(255,250,243,.54);
+    color:var(--muted);
     font-size:12.5px;
-    max-width:820px;
+    max-width:860px;
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
   }
 
   .note a{
     color:var(--accent);
+    font-weight:800;
     text-decoration:underline;
     text-underline-offset:2px;
   }
@@ -109,12 +217,9 @@
   }
 
   .disk{
-    background:linear-gradient(180deg, rgba(255,253,248,.7), transparent), var(--card);
-    border:1px solid var(--line);
-    border-radius:18px;
+    border-radius:24px;
     margin:18px 0;
     overflow:hidden;
-    box-shadow:0 14px 38px rgba(123,45,58,.08);
   }
 
   .disk-head{
@@ -122,27 +227,36 @@
     align-items:baseline;
     justify-content:space-between;
     gap:12px;
-    padding:18px 20px 14px;
-    border-bottom:1px solid var(--line);
-    background:var(--bg-2);
+    padding:18px 22px 14px;
+    border-bottom:1px solid rgba(123,45,58,.14);
+    background:linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.10));
   }
 
   .disk-head h2{
     margin:0;
     font-size:18px;
     letter-spacing:-.01em;
-    color:#3b262b;
+    color:#2b171c;
   }
 
   .disk-head .meta{
-    color:var(--muted-2);
+    color:var(--muted);
     font-size:12px;
+    font-weight:600;
     white-space:nowrap;
   }
 
   .table-wrap{
     overflow-x:auto;
     -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(123,45,58,.35) transparent;
+  }
+
+  .table-wrap::-webkit-scrollbar{ height:8px; }
+  .table-wrap::-webkit-scrollbar-thumb{
+    background:rgba(123,45,58,.30);
+    border-radius:999px;
   }
 
   table{
@@ -154,35 +268,37 @@
   th{
     text-align:left;
     padding:11px 14px;
-    color:var(--muted-2);
+    color:var(--muted);
     font-size:11px;
-    font-weight:700;
+    font-weight:800;
     letter-spacing:.08em;
     text-transform:uppercase;
-    border-bottom:1px solid var(--line);
-    background:rgba(245,238,226,.65);
+    border-bottom:1px solid rgba(123,45,58,.16);
+    background:rgba(255,250,243,.42);
   }
 
   td{
     padding:13px 14px;
-    border-bottom:1px solid var(--line-soft);
+    border-bottom:1px solid rgba(123,45,58,.11);
     vertical-align:top;
+    background:rgba(255,252,247,.22);
   }
 
   tr:last-child td{ border-bottom:none; }
 
   tbody tr:hover td{
-    background:rgba(166,77,92,.06);
+    background:rgba(166,77,92,.09);
   }
 
   .num{
     width:44px;
     color:var(--muted-2);
     font-variant-numeric:tabular-nums;
+    font-weight:600;
   }
 
   .title{
-    font-weight:700;
+    font-weight:800;
     color:var(--text);
   }
 
@@ -190,12 +306,14 @@
     margin-top:2px;
     color:var(--muted);
     font-size:12.5px;
+    font-weight:500;
   }
 
   .duration{
     white-space:nowrap;
     color:var(--muted);
     font-variant-numeric:tabular-nums;
+    font-weight:600;
   }
 
   .album{
@@ -214,68 +332,110 @@
   .links a{
     display:inline-flex;
     align-items:center;
-    padding:4px 8px;
-    border-radius:7px;
-    border:1px solid var(--line);
-    background:var(--card-2);
+    padding:4px 9px;
+    border-radius:9px;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(135deg, rgba(255,255,255,.58), rgba(255,249,240,.28));
     color:var(--muted);
+    font-weight:600;
     text-decoration:none;
     font-size:11.5px;
     white-space:nowrap;
-    transition:.15s ease;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.88),
+      0 3px 9px rgba(24,12,16,.09);
+    -webkit-backdrop-filter:blur(10px) saturate(150%);
+    backdrop-filter:blur(10px) saturate(150%);
+    transition:transform .16s ease, background .16s ease, color .16s ease, border-color .16s ease;
   }
 
   .links a:hover{
+    transform:translateY(-1px);
     color:var(--accent);
-    border-color:rgba(123,45,58,.55);
-    background:rgba(166,77,92,.1);
+    border-color:rgba(123,45,58,.48);
+    background:linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,243,232,.40));
   }
 
   footer{
     margin-top:26px;
-    padding-top:18px;
-    border-top:1px solid var(--line);
-    color:var(--muted-2);
+    padding:14px 18px;
+    border-radius:16px;
+    border:1px solid var(--glass-line-soft);
+    background:rgba(255,250,243,.54);
+    color:var(--muted);
     font-size:12px;
+    font-weight:500;
+    text-align:center;
+    -webkit-backdrop-filter:blur(10px) saturate(145%);
+    backdrop-filter:blur(10px) saturate(145%);
+  }
+
+  @media (max-width:720px){
+    .hero{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:18px;
+      padding:20px 18px;
+    }
+    .hero-cover{
+      width:100%;
+      max-width:240px;
+    }
   }
 
   @media (max-width:640px){
     .wrap{ padding:22px 12px 42px; }
+    .disk{ border-radius:20px; }
     .disk-head{ padding:15px 14px 12px; }
     .disk-head h2{ font-size:16px; }
     th, td{ padding:11px 10px; }
   }
 
   @media print{
+    .bg-photo, .bg-tint{ display:none; }
     body{ background:#fff; color:#222; }
-    .disk{ box-shadow:none; border-color:#ddd; }
+    .glass, .disk, .hero, footer, .note, td, th{
+      box-shadow:none;
+      border-color:#ddd;
+      background:#fff;
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+    }
     .links{ display:none; }
-    .note, footer{ color:#666; }
   }
 </style>
 </head>
 <body>
+<img class="bg-photo" src="bg.jpg" alt="" aria-hidden="true"
+     onerror="this.onerror=null;this.src='cover.jpg';">
+<div class="bg-tint" aria-hidden="true"></div>
+
 <main class="wrap">
-  <header class="hero">
-    <div class="eyebrow">For Friends</div>
-    <h1>After Leaving</h1>
-    <p class="sub">
-      高中毕业、步入大学，我整理了一张合辑，送给大家。共 <strong>13 首</strong>；含选听 <strong>50:29</strong>，正片 <strong>46:49</strong>。
-    </p>
-    <div class="pills">
-      <span>Disk 1 · Departure · 7 首</span>
-      <span>Disk 2 · Continuing · 5 首</span>
-      <span>Disk 3 · Bonus · 1 首</span>
+  <header class="hero glass">
+    <div class="hero-copy">
+      <div class="eyebrow">For Friends</div>
+      <h1>After Leaving</h1>
+      <p class="sub">
+        高中毕业、步入大学，我整理了一张合辑，送给大家。共 13 首；含选听 <strong>50:29</strong>，正片 <strong>46:49</strong>。
+      </p>
+      <div class="pills">
+        <span>Disk 1 · Departure · 7 首</span>
+        <span>Disk 2 · Continuing · 5 首</span>
+        <span>Disk 3 · Bonus · 1 首</span>
+      </div>
+      <p class="note">
+        Apple Music （网页版）上可以听完整合辑：<a href="https://music.apple.com/library/playlist/p.LV0PvXqiZGKq3L2" target="_blank" rel="noopener">After Leaving</a>。其他平台请从下方每首歌的搜索入口进入。
+      </p>
     </div>
-    <p class="note">
-      Apple Music 上可以听完整合辑：<a href="https://music.apple.com/library/playlist/p.LV0PvXqiZGKq3L2" target="_blank" rel="noopener">After Leaving</a>。其他平台请从下方每首歌的搜索入口进入，认准歌名、歌手和版本即可。
-    </p>
+    <div class="hero-cover">
+      <img src="cover.jpg" alt="After Leaving 封面" onerror="this.onerror=null;this.src='bg.jpg';">
+    </div>
   </header>
 
   <div id="app"></div>
 
-  <footer>
-    After Leaving · 给朋友的私藏歌单。慢慢听。
+  <footer class="glass">
+    After Leaving · 给每一个青春的你。
   </footer>
 </main>
 
@@ -388,7 +548,7 @@ function render(){
     }).join("");
 
     return `
-      <section class="disk">
+      <section class="disk glass">
         <div class="disk-head">
           <h2>${esc(disk.title)}</h2>
           <div class="meta">${rows.length} 首 · ${fmt(subtotal)}</div>
