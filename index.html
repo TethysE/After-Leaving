@@ -31,6 +31,7 @@
 
   html{
     background:#241a1d;
+    scroll-behavior:smooth;
   }
 
   body{
@@ -46,18 +47,21 @@
     overflow-x:hidden;
   }
 
-  /* 全屏固定背景照片：cover + center，各种屏幕都铺满并居中 */
+  /* 全屏固定背景照片：居中并放大 15%，给视口比例突变留出余量 */
   .bg-photo{
     position:fixed;
-    inset:0;
-    width:100vw;
-    height:100vh;
-    height:100dvh;
+    top:50%;
+    left:50%;
+    width:115vw;
+    height:115vh;
+    height:115dvh;
+    transform:translate(-50%, -50%);
     object-fit:cover;
     object-position:center center;
     z-index:0;
     pointer-events:none;
     user-select:none;
+    will-change:transform;
   }
 
   .bg-tint{
@@ -175,6 +179,7 @@
     margin-top:16px;
   }
 
+  .pills a,
   .pills span{
     display:inline-flex;
     align-items:center;
@@ -185,11 +190,22 @@
     color:var(--muted);
     font-size:12px;
     font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.84),
       0 4px 12px rgba(24,12,16,.09);
     -webkit-backdrop-filter:blur(12px) saturate(150%);
     backdrop-filter:blur(12px) saturate(150%);
+    transition:transform .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
+  }
+
+  .pills a:hover,
+  .pills span:hover{
+    transform:translateY(-1px);
+    color:var(--accent);
+    border-color:rgba(123,45,58,.42);
+    background:linear-gradient(135deg, rgba(255,255,255,.74), rgba(255,243,232,.36));
   }
 
   .note{
@@ -220,6 +236,7 @@
     border-radius:24px;
     margin:18px 0;
     overflow:hidden;
+    scroll-margin-top:24px;
   }
 
   .disk-head{
@@ -370,6 +387,13 @@
     backdrop-filter:blur(10px) saturate(145%);
   }
 
+  footer .credit{
+    margin-top:4px;
+    color:var(--muted-2);
+    font-size:11px;
+    letter-spacing:.04em;
+  }
+
   @media (max-width:720px){
     .hero{
       flex-direction:column;
@@ -419,12 +443,12 @@
         高中毕业、步入大学，我整理了一张合辑，送给大家。共 13 首；含选听 <strong>50:29</strong>，正片 <strong>46:49</strong>。
       </p>
       <div class="pills">
-        <span>Disk 1 · Departure · 7 首</span>
-        <span>Disk 2 · Continuing · 5 首</span>
-        <span>Disk 3 · Bonus · 1 首</span>
+        <a href="#disk-1" data-scroll-to="disk-1">Disk 1 · Departure · 7 首</a>
+        <a href="#disk-2" data-scroll-to="disk-2">Disk 2 · Continuing · 5 首</a>
+        <a href="#disk-3" data-scroll-to="disk-3">Disk 3 · Bonus · 1 首</a>
       </div>
       <p class="note">
-        Apple Music （网页版）上可以听完整合辑：<a href="https://music.apple.com/library/playlist/p.LV0PvXqiZGKq3L2" target="_blank" rel="noopener">After Leaving</a>。其他平台请从下方每首歌的搜索入口进入。
+        Apple Music （网页版）可以听完整合辑：<a href="https://music.apple.com/library/playlist/p.LV0PvXqiZGKq3L2" target="_blank" rel="noopener">After Leaving</a>。其他平台请从下方每首歌的搜索入口进入。
       </p>
     </div>
     <div class="hero-cover">
@@ -435,7 +459,8 @@
   <div id="app"></div>
 
   <footer class="glass">
-    After Leaving · 给每一个青春的你。
+    After Leaving · 给每一个你。
+    <div class="credit">Austin King · 2027.01.13</div>
   </footer>
 </main>
 
@@ -548,7 +573,7 @@ function render(){
     }).join("");
 
     return `
-      <section class="disk glass">
+      <section class="disk glass" id="disk-${disk.id}">
         <div class="disk-head">
           <h2>${esc(disk.title)}</h2>
           <div class="meta">${rows.length} 首 · ${fmt(subtotal)}</div>
@@ -573,6 +598,17 @@ function render(){
 
   app.innerHTML = html;
 }
+
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-scroll-to]");
+  if (!trigger) return;
+  const targetId = trigger.getAttribute("data-scroll-to");
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  history.replaceState(null, "", "#" + targetId);
+});
 
 render();
 </script>
