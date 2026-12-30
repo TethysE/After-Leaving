@@ -176,8 +176,10 @@
     margin-top:2px;
   }
 
-  .pills a,
+  .pills button,
   .pills span{
+    appearance:none;
+    -webkit-appearance:none;
     display:inline-flex;
     align-items:center;
     padding:6px 12px;
@@ -185,10 +187,13 @@
     border:1px solid var(--glass-line);
     background:linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,249,240,.26));
     color:var(--muted);
+    font:inherit;
     font-size:12px;
     font-weight:600;
+    line-height:inherit;
     text-decoration:none;
     cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.84),
       0 4px 12px rgba(24,12,16,.09);
@@ -197,12 +202,28 @@
     transition:transform .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
   }
 
-  .pills a:hover,
-  .pills span:hover{
-    transform:translateY(-1px);
-    color:var(--accent);
-    border-color:rgba(123,45,58,.42);
-    background:linear-gradient(135deg, rgba(255,255,255,.74), rgba(255,243,232,.36));
+  .pills button:focus{
+    outline:none;
+  }
+
+  .pills button:focus-visible{
+    outline:2px solid rgba(123,45,58,.55);
+    outline-offset:2px;
+  }
+
+  .pills button:active{
+    transform:translateY(0);
+  }
+
+  /* 仅在真鼠标/触控板悬停时生效，避免手机点击后“卡住” */
+  @media (hover:hover) and (pointer:fine){
+    .pills button:hover,
+    .pills span:hover{
+      transform:translateY(-1px);
+      color:var(--accent);
+      border-color:rgba(123,45,58,.42);
+      background:linear-gradient(135deg, rgba(255,255,255,.74), rgba(255,243,232,.36));
+    }
   }
 
   .disk{
@@ -400,7 +421,7 @@
       margin-top:0;
       gap:6px;
     }
-    .pills a,
+    .pills button,
     .pills span{
       padding:5px 10px;
       font-size:11.5px;
@@ -451,9 +472,9 @@
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='cover.webp';}else{this.src='bg.webp';}">
     </div>
     <div class="pills">
-      <a href="#disk-1" data-scroll-to="disk-1">Disk 1 · Departure · 7 首</a>
-      <a href="#disk-2" data-scroll-to="disk-2">Disk 2 · Continuing · 5 首</a>
-      <a href="#disk-3" data-scroll-to="disk-3">Disk 3 · Bonus · 1 首</a>
+      <button type="button" data-scroll-to="disk-1">Disk 1 · Departure · 7 首</button>
+      <button type="button" data-scroll-to="disk-2">Disk 2 · Continuing · 5 首</button>
+      <button type="button" data-scroll-to="disk-3">Disk 3 · Bonus · 1 首</button>
     </div>
   </header>
 
@@ -718,8 +739,12 @@ document.addEventListener("click", (e) => {
     const target = document.getElementById(targetId);
     if (!target) return;
     e.preventDefault();
+    if (typeof scrollTrigger.blur === "function") scrollTrigger.blur();
     target.scrollIntoView({ behavior:"smooth", block:"start" });
-    history.replaceState(null, "", "#" + targetId);
+    /* 不写入 #disk-xxx；若已有 hash 则清掉 */
+    if (window.location.hash){
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
     return;
   }
 
@@ -759,6 +784,10 @@ document.addEventListener("click", (e) => {
 
   window.location.href = web;
 });
+
+if (window.location.hash){
+  history.replaceState(null, "", window.location.pathname + window.location.search);
+}
 
 render();
 </script>
