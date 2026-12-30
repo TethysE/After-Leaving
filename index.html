@@ -268,8 +268,15 @@
   table{
     width:100%;
     min-width:860px;
+    table-layout:fixed;
     border-collapse:collapse;
   }
+
+  col.col-no{ width:52px; }
+  col.col-title{ width:27%; }
+  col.col-duration{ width:72px; }
+  col.col-album{ width:27%; }
+  col.col-links{ width:auto; }
 
   th{
     text-align:left;
@@ -294,7 +301,6 @@
   tbody tr:hover td{ background:rgba(166,77,92,.09); }
 
   .num{
-    width:44px;
     color:var(--muted-2);
     font-variant-numeric:tabular-nums;
     font-weight:600;
@@ -303,13 +309,12 @@
   .title{ font-weight:800; color:var(--text); }
   .artist{ margin-top:2px; color:var(--muted); font-size:12.5px; font-weight:500; }
   .duration{ white-space:nowrap; color:var(--muted); font-variant-numeric:tabular-nums; font-weight:600; }
-  .album{ color:var(--muted-2); font-size:12.5px; max-width:260px; }
+  .album{ color:var(--muted-2); font-size:12.5px; }
 
   .links{
     display:flex;
     flex-wrap:wrap;
     gap:6px;
-    min-width:280px;
   }
 
   .links a{
@@ -705,6 +710,13 @@ function render(){
         </div>
         <div class="table-wrap">
           <table>
+            <colgroup>
+              <col class="col-no">
+              <col class="col-title">
+              <col class="col-duration">
+              <col class="col-album">
+              <col class="col-links">
+            </colgroup>
             <thead>
               <tr>
                 <th>#</th>
