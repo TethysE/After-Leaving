@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Still Flying · 给朋友的歌</title>
+
+<link rel="preload" href="bg.webp" as="image" fetchpriority="high">
+<link rel="preload" href="cover.webp" as="image" fetchpriority="high">
+
 <style>
   :root{
     --accent:#7b2d3a;
@@ -72,7 +76,7 @@
     z-index:1;
     max-width:1180px;
     margin:0 auto;
-    padding:34px 18px 60px;
+    padding:clamp(14px, 3vh, 34px) 18px 60px;
   }
 
   .glass{
@@ -100,21 +104,27 @@
   }
 
   .hero{
-    display:flex;
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 232px;
+    grid-template-areas:
+      "copy cover"
+      "pills cover";
     align-items:center;
-    justify-content:space-between;
-    gap:32px;
+    gap:12px 32px;
     padding:24px 26px;
     border-radius:26px;
     margin-bottom:24px;
   }
 
-  .hero-copy{ flex:1; min-width:0; }
+  .hero-copy{
+    grid-area:copy;
+    min-width:0;
+  }
 
   .hero-cover{
+    grid-area:cover;
     width:232px;
     aspect-ratio:1 / 1;
-    flex-shrink:0;
     border-radius:20px;
     overflow:hidden;
     border:1px solid rgba(255,255,255,.74);
@@ -159,10 +169,11 @@
   .sub strong{ color:var(--text); font-weight:800; }
 
   .pills{
+    grid-area:pills;
     display:flex;
     flex-wrap:wrap;
     gap:8px;
-    margin-top:16px;
+    margin-top:2px;
   }
 
   .pills a,
@@ -194,33 +205,11 @@
     background:linear-gradient(135deg, rgba(255,255,255,.74), rgba(255,243,232,.36));
   }
 
-  .note{
-    margin:16px 0 0;
-    padding:10px 14px;
-    border-radius:14px;
-    border:1px solid var(--glass-line-soft);
-    background:rgba(255,250,243,.54);
-    color:var(--muted);
-    font-size:12.5px;
-    max-width:860px;
-    -webkit-backdrop-filter:blur(10px);
-    backdrop-filter:blur(10px);
-  }
-
-  .note a{
-    color:var(--accent);
-    font-weight:800;
-    text-decoration:underline;
-    text-underline-offset:2px;
-  }
-
-  .note a:hover{ color:var(--accent-2); }
-
   .disk{
     border-radius:24px;
     margin:18px 0;
     overflow:hidden;
-    scroll-margin-top:24px;
+    scroll-margin-top:16px;
   }
 
   .disk-head{
@@ -383,19 +372,43 @@
 
   @media (max-width:720px){
     .hero{
-      flex-direction:column;
-      align-items:flex-start;
-      gap:18px;
-      padding:20px 18px;
+      grid-template-columns:minmax(0, 1fr) clamp(96px, 27vw, 136px);
+      grid-template-areas:
+        "copy cover"
+        "pills pills";
+      align-items:start;
+      gap:12px 14px;
+      padding:16px;
+      border-radius:20px;
+      margin-bottom:16px;
     }
     .hero-cover{
       width:100%;
-      max-width:240px;
+      max-width:none;
+      border-radius:14px;
+    }
+    .eyebrow{ font-size:11px; }
+    h1{
+      font-size:clamp(28px, 8.2vw, 46px);
+      margin:4px 0 6px;
+    }
+    .sub{
+      font-size:13px;
+      line-height:1.45;
+    }
+    .pills{
+      margin-top:0;
+      gap:6px;
+    }
+    .pills a,
+    .pills span{
+      padding:5px 10px;
+      font-size:11.5px;
     }
   }
 
   @media (max-width:640px){
-    .wrap{ padding:22px 12px 42px; }
+    .wrap{ padding:14px 12px 42px; }
     .disk{ border-radius:20px; }
     .disk-head{ padding:15px 14px 12px; }
     .disk-head h2{ font-size:16px; }
@@ -405,7 +418,7 @@
   @media print{
     .bg-photo, .bg-tint, .toast{ display:none; }
     body{ background:#fff; color:#222; }
-    .glass, .disk, .hero, footer, .note, td, th{
+    .glass, .disk, .hero, footer, td, th{
       box-shadow:none;
       border-color:#ddd;
       background:#fff;
@@ -417,8 +430,8 @@
 </style>
 </head>
 <body>
-<img class="bg-photo" src="bg.jpg" alt="" aria-hidden="true"
-     onerror="this.onerror=null;this.src='cover.jpg';">
+<img class="bg-photo" src="bg.webp" alt="" aria-hidden="true" fetchpriority="high"
+     onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='bg.jpg';}else{this.src='cover.webp';}">
 <div class="bg-tint" aria-hidden="true"></div>
 
 <main class="wrap">
@@ -429,14 +442,15 @@
       <p class="sub">
         高中毕业转眼已经半年，我整理了一张合辑，送给大家。共 13 首；含选听 <strong>50:29</strong>，正片 <strong>46:49</strong>。
       </p>
-      <div class="pills">
-        <a href="#disk-1" data-scroll-to="disk-1">Disk 1 · Departure · 7 首</a>
-        <a href="#disk-2" data-scroll-to="disk-2">Disk 2 · Continuing · 5 首</a>
-        <a href="#disk-3" data-scroll-to="disk-3">Disk 3 · Bonus · 1 首</a>
-      </div>
     </div>
     <div class="hero-cover">
-      <img src="cover.jpg" alt="Still Flying 封面" onerror="this.onerror=null;this.src='bg.jpg';">
+      <img src="cover.webp" alt="Still Flying 封面" fetchpriority="high"
+           onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='cover.jpg';}else{this.src='bg.webp';}">
+    </div>
+    <div class="pills">
+      <a href="#disk-1" data-scroll-to="disk-1">Disk 1 · Departure · 7 首</a>
+      <a href="#disk-2" data-scroll-to="disk-2">Disk 2 · Continuing · 5 首</a>
+      <a href="#disk-3" data-scroll-to="disk-3">Disk 3 · Bonus · 1 首</a>
     </div>
   </header>
 
@@ -604,7 +618,6 @@ function extractNcmId(url){
   return match ? match[1] : "";
 }
 
-/* 手机端尝试唤起 App，失败后回退网页 */
 function openWithAppFallback(schemeUrl, webUrl, fallbackLabel){
   if (IN_APP_BROWSER){
     showToast(`当前在微信/QQ内，可能限制唤起App；若未跳转，请点右上角「在浏览器中打开」`);
@@ -710,7 +723,6 @@ document.addEventListener("click", (e) => {
   const link = e.target.closest("a[data-open]");
   if (!link) return;
 
-  /* 桌面端直接走新标签页网页 */
   if (!IS_MOBILE) return;
 
   const type = link.dataset.open;
@@ -720,7 +732,6 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
 
   if (type === "am"){
-    /* Apple Music：同页跳转，触发 Universal Link 直达歌曲页 */
     if (IN_APP_BROWSER){
       showToast("微信/QQ内可能限制跳转；若未唤起 Apple Music，请点右上角「在浏览器中打开」");
     }
@@ -729,7 +740,6 @@ document.addEventListener("click", (e) => {
   }
 
   if (type === "bili"){
-    /* Bilibili 保持直链，手机端同页跳转更易触发 App */
     window.location.href = web;
     return;
   }
