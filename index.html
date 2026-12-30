@@ -104,27 +104,24 @@
   }
 
   .hero{
-    display:grid;
-    grid-template-columns:minmax(0, 1fr) 232px;
-    grid-template-areas:
-      "copy cover"
-      "pills cover";
+    display:flex;
     align-items:center;
-    gap:12px 32px;
+    justify-content:space-between;
+    gap:32px;
     padding:24px 26px;
     border-radius:26px;
     margin-bottom:24px;
   }
 
   .hero-copy{
-    grid-area:copy;
+    flex:1;
     min-width:0;
   }
 
   .hero-cover{
-    grid-area:cover;
     width:232px;
     aspect-ratio:1 / 1;
+    flex-shrink:0;
     border-radius:20px;
     overflow:hidden;
     border:1px solid rgba(255,255,255,.74);
@@ -169,11 +166,10 @@
   .sub strong{ color:var(--text); font-weight:800; }
 
   .pills{
-    grid-area:pills;
     display:flex;
     flex-wrap:wrap;
     gap:8px;
-    margin-top:2px;
+    margin-top:16px;
   }
 
   .pills button,
@@ -215,7 +211,6 @@
     transform:translateY(0);
   }
 
-  /* 仅在真鼠标/触控板悬停时生效，避免手机点击后“卡住” */
   @media (hover:hover) and (pointer:fine){
     .pills button:hover,
     .pills span:hover{
@@ -391,34 +386,32 @@
     transform:translate(-50%, 0);
   }
 
+  /* 手机竖屏：恢复最初的纵向自然排布，不强制封面位置 */
   @media (max-width:720px){
     .hero{
-      grid-template-columns:minmax(0, 1fr) clamp(96px, 27vw, 136px);
-      grid-template-areas:
-        "copy cover"
-        "pills pills";
-      align-items:start;
-      gap:12px 14px;
-      padding:16px;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:18px;
+      padding:20px 18px;
       border-radius:20px;
       margin-bottom:16px;
     }
     .hero-cover{
       width:100%;
-      max-width:none;
-      border-radius:14px;
+      max-width:240px;
+      border-radius:16px;
     }
     .eyebrow{ font-size:11px; }
     h1{
-      font-size:clamp(28px, 8.2vw, 46px);
-      margin:4px 0 6px;
+      font-size:clamp(30px, 8.5vw, 48px);
+      margin:6px 0;
     }
     .sub{
-      font-size:13px;
-      line-height:1.45;
+      font-size:13.5px;
+      line-height:1.5;
     }
     .pills{
-      margin-top:0;
+      margin-top:14px;
       gap:6px;
     }
     .pills button,
@@ -465,16 +458,16 @@
       <p class="sub">
         高中毕业转眼已经半年，我整理了一张合辑，送给大家。共 13 首；含选听 <strong>50:29</strong>，正片 <strong>46:49</strong>。
       </p>
+      <div class="pills">
+        <button type="button" data-scroll-to="disk-1">Disk 1 · Departure · 7 首</button>
+        <button type="button" data-scroll-to="disk-2">Disk 2 · Continuing · 5 首</button>
+        <button type="button" data-scroll-to="disk-3">Disk 3 · Bonus · 1 首</button>
+      </div>
     </div>
     <div class="hero-cover">
       <img src="https://cdn.jsdelivr.net/gh/TethysE/Still-Flying@main/cover.webp"
            alt="Still Flying 封面" fetchpriority="high"
            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='cover.webp';}else{this.src='bg.webp';}">
-    </div>
-    <div class="pills">
-      <button type="button" data-scroll-to="disk-1">Disk 1 · Departure · 7 首</button>
-      <button type="button" data-scroll-to="disk-2">Disk 2 · Continuing · 5 首</button>
-      <button type="button" data-scroll-to="disk-3">Disk 3 · Bonus · 1 首</button>
     </div>
   </header>
 
@@ -521,7 +514,7 @@ const tracks = [
   {
     disk:1, no:5, title:"春夏秋冬 A Balloon's Journey", artist:"张国荣", duration:"4:11",
     album:"春夏秋冬 A Balloon's Journey - Single", bvid:"BV1ji4y1u7J4",
-    qq:"https://y.qq.com/n/ryqq_v2/songDetail/00273g4I0BY2R5",
+    qq:"https://y.qq.com/n/ryqq_v2/songDetail/001fnYpj1VqeKY",
     ncm:"https://music.163.com/#/song?id=1478435236",
     am:"https://music.apple.com/cn/song/%E6%98%A5%E5%A4%8F%E7%A7%8B%E5%86%AC-a-balloons-journey/1530763314"
   },
@@ -741,7 +734,6 @@ document.addEventListener("click", (e) => {
     e.preventDefault();
     if (typeof scrollTrigger.blur === "function") scrollTrigger.blur();
     target.scrollIntoView({ behavior:"smooth", block:"start" });
-    /* 不写入 #disk-xxx；若已有 hash 则清掉 */
     if (window.location.hash){
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
